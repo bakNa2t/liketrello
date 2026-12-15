@@ -1,9 +1,10 @@
 import { createClient } from "./supabase/client";
 
-import { Board } from "./supabase/models";
+import { Board, Column } from "./supabase/models";
 
 const supabase = createClient();
 
+// Boards service
 export const boardService = {
   async getBoards(userId: string): Promise<Board[]> {
     const { data, error } = await supabase
@@ -23,6 +24,23 @@ export const boardService = {
     const { data, error } = await supabase
       .from("boards")
       .insert(board)
+      .select()
+      .single();
+
+    if (error) throw error;
+
+    return data;
+  },
+};
+
+// Columns service
+export const columnService = {
+  async createColumn(
+    column: Omit<Column, "id" | "created_at">,
+  ): Promise<Column> {
+    const { data, error } = await supabase
+      .from("columns")
+      .insert(column)
       .select()
       .single();
 
