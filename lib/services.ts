@@ -1,12 +1,10 @@
-import { createClient } from "./supabase/client";
+import { SupabaseClient } from "@supabase/supabase-js";
 
 import { Board, Column } from "./supabase/models";
 
-const supabase = createClient();
-
 // Boards service
 export const boardService = {
-  async getBoards(userId: string): Promise<Board[]> {
+  async getBoards(supabase: SupabaseClient, userId: string): Promise<Board[]> {
     const { data, error } = await supabase
       .from("boards")
       .select("*")
@@ -19,6 +17,7 @@ export const boardService = {
   },
 
   async createBoard(
+    supabase: SupabaseClient,
     board: Omit<Board, "id" | "created_at" | "updated_at">,
   ): Promise<Board> {
     const { data, error } = await supabase
@@ -36,6 +35,7 @@ export const boardService = {
 // Columns service
 export const columnService = {
   async createColumn(
+    supabase: SupabaseClient,
     column: Omit<Column, "id" | "created_at">,
   ): Promise<Column> {
     const { data, error } = await supabase
@@ -52,13 +52,16 @@ export const columnService = {
 
 // Boards service
 export const BoardDataService = {
-  async createBoardWithDefaultColumns(boardData: {
-    title: string;
-    description?: string;
-    color?: string;
-    userId: string;
-  }) {
-    const board = await boardService.createBoard({
+  async createBoardWithDefaultColumns(
+    supabase: SupabaseClient,
+    boardData: {
+      title: string;
+      description?: string;
+      color?: string;
+      userId: string;
+    },
+  ) {
+    const board = await boardService.createBoard(supabase, {
       title: boardData.title,
       description: boardData.description || null,
       color: boardData.color || "bg-blue-500",
@@ -74,7 +77,7 @@ export const BoardDataService = {
 
     await Promise.all(
       defaultColumns.map((column) =>
-        columnService.createColumn({
+        columnService.createColumn(supabase, {
           ...column,
           board_id: board.id,
           user_id: boardData.userId,

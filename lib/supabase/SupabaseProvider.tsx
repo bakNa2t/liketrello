@@ -1,3 +1,5 @@
+"use client";
+
 import { useSession } from "@clerk/nextjs";
 import { createContext, useContext, useMemo } from "react";
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
