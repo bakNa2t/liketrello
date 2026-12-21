@@ -13,6 +13,7 @@ export interface Column {
   board_id: string;
   title: string;
   sort_order: number;
+  created_at: string;
   user_id: string;
 }
 
