@@ -1,7 +1,15 @@
 "use client";
 
+import { useState } from "react";
 import { useUser } from "@clerk/nextjs";
-import { Loader2, Plus, Rocket, WavesHorizontal } from "lucide-react";
+import {
+  Grid3X3,
+  List,
+  Loader2,
+  Plus,
+  Rocket,
+  WavesHorizontal,
+} from "lucide-react";
 
 import { Navbar } from "@/components/navbar";
 import { Button } from "@/components/ui/button";
@@ -12,6 +20,7 @@ import { Card, CardContent } from "@/components/ui/card";
 const Page = () => {
   const { user } = useUser();
   const { boards, loading, error, createBoard } = useBoards();
+  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
 
   const handleCreateBoard = async () => {
     await createBoard({ title: "New Board" });
@@ -138,6 +147,38 @@ const Page = () => {
               </div>
             </CardContent>
           </Card>
+        </div>
+
+        {/* Boards */}
+        <div className="mb-6 sm:mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 sm:mb-6 space-y-4 sm:space-y-0">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
+                Your Boards
+              </h2>
+              <p className="text-gray-600">Manage your projects and tasks</p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center space-y-2 sm:space-y-0 sm:space-x-4">
+              <div className="flex items-center space-x-2 rounded bg-white border p-1">
+                <Button
+                  variant={viewMode === "grid" ? "default" : "ghost"}
+                  size="sm"
+                  onClick={() => setViewMode("grid")}
+                >
+                  <Grid3X3 />
+                </Button>
+
+                <Button
+                  variant={viewMode === "list" ? "default" : "ghost"}
+                  size="sm"
+                  onClick={() => setViewMode("list")}
+                >
+                  <List />
+                </Button>
+              </div>
+            </div>
+          </div>
         </div>
       </main>
     </div>
