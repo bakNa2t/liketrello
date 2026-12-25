@@ -3,11 +3,13 @@
 import { useState } from "react";
 import { useUser } from "@clerk/nextjs";
 import {
+  Filter,
   Grid3X3,
   List,
   Loader2,
   Plus,
   Rocket,
+  Search,
   WavesHorizontal,
 } from "lucide-react";
 
@@ -16,6 +18,7 @@ import { Button } from "@/components/ui/button";
 
 import { useBoards } from "@/lib/hooks/useBoards";
 import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 
 const Page = () => {
   const { user } = useUser();
@@ -177,7 +180,28 @@ const Page = () => {
                   <List />
                 </Button>
               </div>
+
+              <Button variant="outline" size="sm">
+                <Filter />
+                Filter
+              </Button>
+
+              <Button onClick={handleCreateBoard}>
+                <Plus />
+                Create Board
+              </Button>
             </div>
+          </div>
+
+          {/* Search board */}
+          <div className="relative mb-4 sm:mb-6">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <Input
+              id="search"
+              placeholder="Search boards..."
+              className="pl-10"
+              onChange={(e) => console.log(e.target.value)}
+            />
           </div>
         </div>
       </main>
