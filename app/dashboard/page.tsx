@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useUser } from "@clerk/nextjs";
+import Link from "next/link";
 import {
   Filter,
   Grid3X3,
@@ -17,8 +18,15 @@ import { Navbar } from "@/components/navbar";
 import { Button } from "@/components/ui/button";
 
 import { useBoards } from "@/lib/hooks/useBoards";
-import { Card, CardContent } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
 
 const Page = () => {
   const { user } = useUser();
@@ -203,6 +211,57 @@ const Page = () => {
               onChange={(e) => console.log(e.target.value)}
             />
           </div>
+
+          {/* Boards Grid/List */}
+          {boards.length === 0 ? (
+            <div>No boards yet</div>
+          ) : viewMode === "grid" ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
+              {boards.map((board, key) => (
+                <Link href={`/boards/${board.id}`} key={key}>
+                  <Card className="hover:shadow-lg transition-shadow cursor-pointer group">
+                    <CardHeader className="pb-3">
+                      <div className="flex items-center justify-between">
+                        <div className={`w-4 h-4 ${board.color}`} />
+                        <Badge className="text-xs" variant="secondary">
+                          New
+                        </Badge>
+                      </div>
+                      <CardContent className="p-4 sm:p-6">
+                        <CardTitle className="text-base sm:text-lg mb-2 group-hover:text-blue-600 transition-colors">
+                          {board.title}
+                        </CardTitle>
+                        <CardDescription className="text-sm mb-4">
+                          {board.description}
+                        </CardDescription>
+                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between text-xs text-gray-500 space-y-1 sm:space-y-0">
+                          <span>
+                            Created{""}
+                            {new Date(board.created_at).toLocaleDateString()}
+                          </span>
+                          <span>
+                            Updated{" "}
+                            {new Date(board.updated_at).toLocaleDateString()}
+                          </span>
+                        </div>
+                      </CardContent>
+                    </CardHeader>
+                  </Card>
+                </Link>
+              ))}
+
+              <Card className="border-2 border-dashed border-gray-300 hover:border-blue-400 transition-colors cursor-pointer group">
+                <CardContent className="p-4 sm:p-6 flex flex-col items-center justify-center h-full min-h-50">
+                  <Plus className="h-6 w-6 sm:h-8 sm:w-8 text-gray-400 group-hover:text-blue-600 mb-2" />
+                  <p className="text-sm sm:text-base text-gray-600 group-hover:text-blue-600 font-medium">
+                    Create new board
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+          ) : (
+            <div></div>
+          )}
         </div>
       </main>
     </div>
