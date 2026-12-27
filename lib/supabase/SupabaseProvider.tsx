@@ -31,7 +31,8 @@ const SupabaseProvider = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <Context.Provider value={{ supabase, isLoaded }}>
-      {isLoaded ? <div>Loadind ...</div> : children}
+      {/* {isLoaded ? <div>Loading ...</div> : children} */}
+      {children}
     </Context.Provider>
   );
 };
