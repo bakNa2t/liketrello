@@ -1,7 +1,12 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { ArrowLeft, ArrowRight, WavesHorizontal } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  MoreHorizontal,
+  WavesHorizontal,
+} from "lucide-react";
 import { SignInButton, SignUpButton, UserButton, useUser } from "@clerk/nextjs";
 
 import { Button } from "./ui/button";
@@ -52,6 +57,23 @@ export const Navbar = ({ boardTitle, onEditBoard }: NavbarProps) => {
               </Link>
 
               <div className="h-4 sm:h-6 w-px bg-gray-300 hidden sm:block" />
+
+              <div>
+                <WavesHorizontal />
+                <span className="text-lg font-bold text-gray-900 truncate">
+                  {boardTitle}
+                </span>
+                {onEditBoard && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-7 w-7 shrink-0 p-0"
+                    onClick={onEditBoard}
+                  >
+                    <MoreHorizontal />
+                  </Button>
+                )}
+              </div>
             </div>
           </div>
         </div>
