@@ -14,6 +14,7 @@ import {
 import { useBoard } from "@/lib/hooks/useBoards";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 
 const BoardPage = () => {
   const { id } = useParams<{ id: string }>();
@@ -22,6 +23,20 @@ const BoardPage = () => {
   const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [newTitle, setNewTitle] = useState("");
   const [newColor, setNewColor] = useState("");
+
+  const handleUpdateBoard = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!newTitle.trim() || !board) return;
+
+    try {
+      await updateBoard(board.id, {
+        title: newTitle.trim(),
+        color: newColor || board.color,
+      });
+      setIsEditingTitle(false);
+    } catch {}
+  };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -40,7 +55,7 @@ const BoardPage = () => {
             <DialogTitle>Edit Board</DialogTitle>
           </DialogHeader>
 
-          <form className="space-y-4" onSubmit={() => {}}>
+          <form className="space-y-4" onSubmit={handleUpdateBoard}>
             <div className="space-y-2">
               <Label htmlFor="boardTitle">Board Title</Label>
               <Input
@@ -81,6 +96,17 @@ const BoardPage = () => {
                   />
                 ))}
               </div>
+            </div>
+
+            <div className="flex justify-end space-x-2">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setIsEditingTitle(false)}
+              >
+                Cancel
+              </Button>
+              <Button type="submit">Save Changes</Button>
             </div>
           </form>
         </DialogContent>
